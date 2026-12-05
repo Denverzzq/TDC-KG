@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>不同对象态度</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+</head>
+<body>
+<div id="main" style="width:900px;height:500px;margin:30px auto;"></div>
+<script>
+var myChart = echarts.init(document.getElementById('main'));
+myChart.setOption({"title": {"text": "不同对象态度", "left": "center"}, "tooltip": {"trigger": "axis", "axisPointer": {"type": "shadow"}}, "legend": {"data": ["小说", "游戏"], "top": 32}, "grid": {"left": "8%", "right": "5%", "bottom": "15%", "top": "18%", "containLabel": true}, "xAxis": {"type": "category", "data": ["亲密同伴与希里", "委托人与平民", "权贵与政治势力", "怪物与敌对者", "同道与超自然存在", "自身原则与命运"], "axisLabel": {"interval": 0, "rotate": 12}}, "yAxis": {"type": "value", "name": "负面占比(%)", "max": 100}, "series": [{"name": "小说", "type": "bar", "data": [29.41, 42.86, 64.71, 61.9, 33.33, 30.77], "itemStyle": {"color": "#8C2D19"}, "label": {"show": true, "position": "top", "formatter": "{c}%"}}, {"name": "游戏", "type": "bar", "data": [26.09, 14.29, 35.29, 75.0, 20.0, 8.33], "itemStyle": {"color": "#1D4E89"}, "label": {"show": true, "position": "top", "formatter": "{c}%"}}]});
+</script>
+</body>
+</html>

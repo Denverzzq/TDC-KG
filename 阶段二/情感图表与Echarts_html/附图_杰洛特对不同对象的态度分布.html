@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>附图 杰洛特对不同对象的态度分布</title>
+  <script src="echarts.min.js"></script>
+  <style>
+    body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; background: #ffffff; color: #222; margin: 24px auto; max-width: 1220px; padding: 0 16px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .stack { display: flex; flex-direction: column; gap: 18px; }
+    .panel { border: 1px solid #ececec; border-radius: 8px; padding: 12px 12px 8px; background: #fff; }
+    .sub-title { text-align: center; font-size: 14px; font-weight: 600; color: #333; margin-bottom: 6px; }
+    .chart-box { width: 100%; }
+    .fig-caption { text-align: center; font-size: 14.5px; font-weight: 600; color: #1b263b; margin-top: 12px; line-height: 1.5; }
+    .fig-note { text-align: center; font-size: 12.5px; color: #5c6773; margin-top: 6px; line-height: 1.55; }
+    @media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="stack">
+    
+    <div class="panel">
+      
+      <div id="c53" class="chart-box" style="height:460px;"></div>
+    </div>
+  </div>
+  <div class="fig-caption">附图  杰洛特面对六类交互对象的负面态度占比跨媒介对比图（小说 n=120 vs 游戏 n=95，单位：%）</div>
+  <div class="fig-note">注：括号内标注各对象类别有效轮次（小说/游戏）；面对“怪物与敌对者”两者负面态度均居高位（小说 61.90%，游戏 75.00%），而面对“委托人与平民”“权贵与政治势力”时游戏端负面占比明显低于小说。20% 人工盲审极性一致率 93.18%（κ = 0.8976）。</div>
+  <script>
+    const charts = [];
+    
+    (() => {
+      const ch = echarts.init(document.getElementById('c53'));
+      const opt = {"tooltip": {"trigger": "axis", "axisPointer": {"type": "shadow"}}, "legend": {"data": ["小说负面态度占比（n=120）", "游戏负面态度占比（n=95有效样本）"], "top": 10}, "grid": {"left": "6%", "right": "4%", "bottom": "18%", "top": "15%", "containLabel": true}, "xAxis": {"type": "category", "data": ["亲密同伴与希里\n(小34/游23)", "委托人与平民\n(小14/游21)", "权贵与政治势力\n(小17/游17)", "怪物与敌对者\n(小21/游12)", "同道与超自然存在\n(小21/游10)", "自身原则与命运\n(小13/游12)"], "axisLabel": {"interval": 0, "rotate": 10}}, "yAxis": {"type": "value", "name": "负面态度占比 (%)", "max": 100}, "series": [{"name": "小说负面态度占比（n=120）", "type": "bar", "data": [29.41, 42.86, 64.71, 61.9, 33.33, 30.77], "itemStyle": {"color": "#8C2D19", "borderRadius": [3, 3, 0, 0]}, "label": {"show": true, "position": "top", "formatter": "{c}%"}}, {"name": "游戏负面态度占比（n=95有效样本）", "type": "bar", "data": [26.09, 14.29, 35.29, 75.0, 20.0, 8.33], "itemStyle": {"color": "#1D4E89", "borderRadius": [3, 3, 0, 0]}, "label": {"show": true, "position": "top", "formatter": "{c}%"}}]};
+      ch.setOption(opt);
+      charts.push(ch);
+    })();
+    window.addEventListener('resize', () => charts.forEach(c => c.resize()));
+  </script>
+</body>
+</html>

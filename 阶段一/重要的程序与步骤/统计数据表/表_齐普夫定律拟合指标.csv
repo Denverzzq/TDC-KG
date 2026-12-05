@@ -1,0 +1,3 @@
+﻿corpus,total_tokens,vocab_size,zipf_alpha_all,zipf_r2_all,zipf_alpha_body_10_5000,zipf_r2_body_10_5000,top10_token_share_pct,top100_token_share_pct,hapax_legomena_count,hapax_vocab_pct
+《猎魔人》小说纯正文,768546,39908,1.3381,0.9691,0.9689,0.9978,18.77,40.05,16087,40.31
+《巫师3》主干对白,732976,38827,1.2814,0.9788,1.0959,0.9969,20.86,46.14,17479,45.02

@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>对话长度</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+</head>
+<body>
+<div id="main" style="width:900px;height:500px;margin:30px auto;"></div>
+<script>
+var myChart = echarts.init(document.getElementById('main'));
+myChart.setOption({"title": {"text": "对话长度", "left": "center"}, "tooltip": {"trigger": "axis", "axisPointer": {"type": "shadow"}}, "legend": {"data": ["小说", "游戏"], "top": 32}, "grid": {"left": "8%", "right": "5%", "bottom": "10%", "top": "18%", "containLabel": true}, "xAxis": {"type": "category", "data": ["1-5字", "6-10字", "11-15字", "16-20字", "21-30字", "31-50字", ">50字"], "name": "句长"}, "yAxis": {"type": "value", "name": "占比(%)"}, "series": [{"name": "小说", "type": "bar", "itemStyle": {"color": "#8C2D19"}, "label": {"show": true, "position": "top", "formatter": "{c}%"}, "data": [18.32, 22.15, 15.88, 12.81, 16.99, 11.63, 2.22]}, {"name": "游戏", "type": "bar", "itemStyle": {"color": "#1D4E89"}, "label": {"show": true, "position": "top", "formatter": "{c}%"}, "data": [29.61, 32.93, 18.54, 9.49, 7.13, 2.13, 0.18]}]});
+</script>
+</body>
+</html>

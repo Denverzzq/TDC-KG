@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>图 4-2 六类粗话与俗语万字率对比</title>
+  <script src="echarts.min.js"></script>
+  <style>
+    body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; background: #ffffff; color: #222; margin: 24px auto; max-width: 1120px; padding: 0 16px; }
+    .chart-box { width: 100%; height: 460px; border: 1px solid #ececec; border-radius: 6px; background: #fff; }
+    .fig-caption { text-align: center; font-size: 14px; font-weight: 600; color: #222; margin-top: 10px; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <div id="c42" class="chart-box"></div>
+  <div class="fig-caption">图 4-2  剔除字面与亲属称谓噪声后六类粗话与俗语每万字使用率对比图（单位：次/万字）</div>
+  <script>
+    const chart = echarts.init(document.getElementById('c42'));
+    const option = {"tooltip": {"trigger": "axis", "axisPointer": {"type": "shadow"}}, "legend": {"data": ["《猎魔人》小说（去噪后）", "《巫师3》对白（去噪后）"], "top": 10}, "grid": {"left": "6%", "right": "4%", "bottom": "10%", "top": "14%", "containLabel": true}, "xAxis": {"type": "category", "data": ["他妈/妈的系", "老子系", "屁/狗屁系", "奶奶的系", "见鬼/该死系", "混蛋/杂碎系"]}, "yAxis": {"type": "value", "name": "每万字出现频次 (次/万字)"}, "series": [{"name": "《猎魔人》小说（去噪后）", "type": "bar", "itemStyle": {"color": "#8C2D19"}, "label": {"show": true, "position": "top"}, "data": [0.172, 0.0, 0.416, 0.007, 3.147, 0.963]}, {"name": "《巫师3》对白（去噪后）", "type": "bar", "itemStyle": {"color": "#1D4E89"}, "label": {"show": true, "position": "top"}, "data": [0.191, 1.598, 1.276, 0.029, 3.234, 3.593]}]};
+    chart.setOption(option);
+    window.addEventListener('resize', () => chart.resize());
+  </script>
+</body>
+</html>

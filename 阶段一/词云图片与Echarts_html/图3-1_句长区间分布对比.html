@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>图 3-1 句长区间分布对比</title>
+  <script src="echarts.min.js"></script>
+  <style>
+    body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; background: #ffffff; color: #222; margin: 24px auto; max-width: 1120px; padding: 0 16px; }
+    .chart-box { width: 100%; height: 460px; border: 1px solid #ececec; border-radius: 6px; background: #fff; }
+    .fig-caption { text-align: center; font-size: 14px; font-weight: 600; color: #222; margin-top: 10px; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <div id="c31" class="chart-box"></div>
+  <div class="fig-caption">图 3-1  《猎魔人》小说纯正文与《巫师3》主干对白句长区间分布对比图（单位：%）</div>
+  <script>
+    const chart = echarts.init(document.getElementById('c31'));
+    const option = {"tooltip": {"trigger": "axis", "axisPointer": {"type": "shadow"}}, "legend": {"data": ["《猎魔人》小说纯正文", "《巫师3》主干对白"], "top": 10}, "grid": {"left": "6%", "right": "4%", "bottom": "10%", "top": "14%", "containLabel": true}, "xAxis": {"type": "category", "data": ["1-5字", "6-10字", "11-15字", "16-20字", "21-30字", "31-50字", ">50字"], "name": "句子长度区间"}, "yAxis": {"type": "value", "name": "占比 (%)"}, "series": [{"name": "《猎魔人》小说纯正文", "type": "bar", "itemStyle": {"color": "#8C2D19"}, "label": {"show": true, "position": "top", "formatter": "{c}%"}, "data": [18.32, 22.15, 15.88, 12.81, 16.99, 11.63, 2.22]}, {"name": "《巫师3》主干对白", "type": "bar", "itemStyle": {"color": "#1D4E89"}, "label": {"show": true, "position": "top", "formatter": "{c}%"}, "data": [29.61, 32.93, 18.54, 9.49, 7.13, 2.13, 0.18]}]};
+    chart.setOption(option);
+    window.addEventListener('resize', () => chart.resize());
+  </script>
+</body>
+</html>

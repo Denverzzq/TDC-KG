@@ -1,0 +1,155 @@
+{
+  "novel_conflict": {
+    "orig_count": 71,
+    "rebuilt_count": 68,
+    "merges": [
+      {
+        "source_id": "L1238",
+        "orig_seqs": [
+          8,
+          9
+        ],
+        "orig_texts": [
+          "我",
+          "好冷"
+        ],
+        "merged_text": "我……好冷",
+        "reason": "原文为“我……好冷……”，原切分按省略号误拆为2条碎片，合并还原为完整句"
+      },
+      {
+        "source_id": "L1240",
+        "orig_seqs": [
+          12,
+          13
+        ],
+        "orig_texts": [
+          "杰洛特",
+          "抱住我"
+        ],
+        "merged_text": "杰洛特……抱住我",
+        "reason": "原文为“杰洛特……抱住我……”，原切分按省略号误拆为2条碎片，合并还原为完整句"
+      },
+      {
+        "source_id": "L1260",
+        "orig_seqs": [
+          57,
+          58
+        ],
+        "orig_texts": [
+          "这",
+          "他说着，手指画了个圈，把散落在广场、毫无生气的尸体都包了进去，“就是你说的‘小恶"
+        ],
+        "merged_text": "这……”他说着，手指画了个圈，把散落在广场、毫无生气的尸体都包了进去，“就是你说的‘小恶’",
+        "reason": "原文为“这……”他说着……“就是你说的‘小恶’？”，原切分按省略号将单字“这”腰斩为独立句，合并还原；后接独立问句“就是你认为必须要做的事”保持独立"
+      }
+    ],
+    "kept_complete_short_sentences": [
+      "滚",
+      "对",
+      "好",
+      "好吧",
+      "够了",
+      "不重",
+      "别走",
+      "杰洛特",
+      "别回来了"
+    ]
+  },
+  "game_conflict": {
+    "route_selected": "单一“释放树灵”纯净路线（保留主线直奔主题分支382613-382615）",
+    "orig_count": 64,
+    "rebuilt_count": 50,
+    "dropped_count": 14,
+    "dropped_breakdown": {
+      "UI对话选项重复条目": 8,
+      "互斥分支：杀死树灵专属台词": 3,
+      "互斥分支：变形术闲聊分支": 3
+    },
+    "dropped_items": [
+      {
+        "orig_seq": 3,
+        "source_id": "382502",
+        "text": "你们利用我",
+        "drop_category": "UI对话选项重复条目"
+      },
+      {
+        "orig_seq": 4,
+        "source_id": "382504",
+        "text": "为什么你们看起来不一样了",
+        "drop_category": "UI对话选项重复条目"
+      },
+      {
+        "orig_seq": 8,
+        "source_id": "382516",
+        "text": "有",
+        "drop_category": "互斥分支：杀死树灵专属台词"
+      },
+      {
+        "orig_seq": 9,
+        "source_id": "382518",
+        "text": "运气真好，遇到个勇敢又能干的骑士",
+        "drop_category": "互斥分支：杀死树灵专属台词"
+      },
+      {
+        "orig_seq": 17,
+        "source_id": "382551",
+        "text": "你们要这些孩子干什么",
+        "drop_category": "UI对话选项重复条目"
+      },
+      {
+        "orig_seq": 18,
+        "source_id": "382553",
+        "text": "被困在树里的灵魂是谁",
+        "drop_category": "UI对话选项重复条目"
+      },
+      {
+        "orig_seq": 30,
+        "source_id": "382585",
+        "text": "但她逃不出你的掌心，骑士",
+        "drop_category": "互斥分支：杀死树灵专属台词"
+      },
+      {
+        "orig_seq": 33,
+        "source_id": "382599",
+        "text": "我在找的那个女人，告诉我她的事",
+        "drop_category": "UI对话选项重复条目"
+      },
+      {
+        "orig_seq": 35,
+        "source_id": "382603",
+        "text": "是变形术吗",
+        "drop_category": "UI对话选项重复条目"
+      },
+      {
+        "orig_seq": 36,
+        "source_id": "382605",
+        "text": "你们知道我来干嘛",
+        "drop_category": "UI对话选项重复条目"
+      },
+      {
+        "orig_seq": 37,
+        "source_id": "382607",
+        "text": "难得一见的变形术，确实很厉害",
+        "drop_category": "互斥分支：变形术闲聊分支（保留直奔主题主线分支382613-382615）"
+      },
+      {
+        "orig_seq": 38,
+        "source_id": "382609",
+        "text": "喔，真想把你吸得一滴都不剩",
+        "drop_category": "互斥分支：变形术闲聊分支（保留直奔主题主线分支382613-382615）"
+      },
+      {
+        "orig_seq": 39,
+        "source_id": "382611",
+        "text": "啊，与你交缠，永不分离",
+        "drop_category": "互斥分支：变形术闲聊分支（保留直奔主题主线分支382613-382615）"
+      },
+      {
+        "orig_seq": 59,
+        "source_id": "382654",
+        "text": "我不相信你们",
+        "drop_category": "UI对话选项重复条目"
+      }
+    ]
+  }
+}

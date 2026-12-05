@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>标点密度对比</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+</head>
+<body>
+<div id="main" style="width:900px;height:500px;margin:30px auto;"></div>
+<script>
+var myChart = echarts.init(document.getElementById('main'));
+myChart.setOption({"title": {"text": "标点密度对比", "left": "center"}, "tooltip": {"trigger": "axis", "axisPointer": {"type": "shadow"}}, "legend": {"data": ["小说", "游戏", "倍比"], "top": 32}, "grid": {"left": "8%", "right": "8%", "bottom": "10%", "top": "18%", "containLabel": true}, "xAxis": {"type": "category", "data": ["感叹号(！/!)", "问号(？/?)", "省略号(……/…)", "破折号(——/—)", "逗号(，/,)", "句号(。)"]}, "yAxis": [{"type": "value", "name": "次/万字"}, {"type": "value", "name": "倍比"}], "series": [{"name": "小说", "type": "bar", "itemStyle": {"color": "#8C2D19"}, "data": [42.62, 60.64, 37.99, 18.45, 483.53, 395.83]}, {"name": "游戏", "type": "bar", "itemStyle": {"color": "#1D4E89"}, "data": [134.62, 152.1, 107.24, 5.31, 376.36, 482.61]}, {"name": "倍比", "type": "line", "yAxisIndex": 1, "symbolSize": 8, "itemStyle": {"color": "#D97706"}, "label": {"show": true, "formatter": "{c}x"}, "data": [3.159, 2.508, 2.823, 0.288, 0.778, 1.219]}]});
+</script>
+</body>
+</html>

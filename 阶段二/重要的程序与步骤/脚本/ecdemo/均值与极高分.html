@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>均值与极高分</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+</head>
+<body>
+<div id="main" style="width:900px;height:500px;margin:30px auto;"></div>
+<script>
+var myChart = echarts.init(document.getElementById('main'));
+myChart.setOption({"title": {"text": "均值与极高分", "left": "center"}, "tooltip": {"trigger": "axis"}, "legend": {"data": ["小说均值", "游戏均值", "小说极高分", "游戏极高分"], "top": 32}, "grid": {"left": "8%", "right": "8%", "bottom": "12%", "top": "20%", "containLabel": true}, "xAxis": {"type": "category", "data": ["1-5字", "6-10字", "11-20字", "21-40字", "41-80字", "81+字"]}, "yAxis": [{"type": "value", "name": "均值", "min": 0.4, "max": 0.95}, {"type": "value", "name": "极高分(%)", "min": 0, "max": 90, "splitLine": {"show": false}}], "series": [{"name": "小说极高分", "type": "bar", "yAxisIndex": 1, "data": [4.81, 13.56, 26.93, 44.57, 60.38, 79.73], "itemStyle": {"color": "rgba(217, 140, 115, 0.45)", "borderColor": "#D98C73", "borderWidth": 1}, "barMaxWidth": 22}, {"name": "游戏极高分", "type": "bar", "yAxisIndex": 1, "data": [4.12, 9.89, 19.03, 34.96, 56.21, 43.75], "itemStyle": {"color": "rgba(108, 160, 220, 0.45)", "borderColor": "#6CA0DC", "borderWidth": 1}, "barMaxWidth": 22}, {"name": "小说均值", "type": "line", "yAxisIndex": 0, "data": [0.5364, 0.5694, 0.6211, 0.6918, 0.7534, 0.8778], "symbol": "circle", "symbolSize": 7, "lineStyle": {"width": 2.5, "color": "#8C2D19"}, "itemStyle": {"color": "#8C2D19"}}, {"name": "游戏均值", "type": "line", "yAxisIndex": 0, "data": [0.531, 0.5286, 0.557, 0.6267, 0.7447, 0.4962], "symbol": "rect", "symbolSize": 7, "lineStyle": {"width": 2.5, "color": "#1D4E89"}, "itemStyle": {"color": "#1D4E89"}}]});
+</script>
+</body>
+</html>

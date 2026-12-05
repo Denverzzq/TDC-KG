@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>图 5-2b 杰洛特六类说话风格构成对比</title>
+  <script src="echarts.min.js"></script>
+  <style>
+    body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; background: #ffffff; color: #222; margin: 24px auto; max-width: 1220px; padding: 0 16px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .stack { display: flex; flex-direction: column; gap: 18px; }
+    .panel { border: 1px solid #ececec; border-radius: 8px; padding: 12px 12px 8px; background: #fff; }
+    .sub-title { text-align: center; font-size: 14px; font-weight: 600; color: #333; margin-bottom: 6px; }
+    .chart-box { width: 100%; }
+    .fig-caption { text-align: center; font-size: 14.5px; font-weight: 600; color: #1b263b; margin-top: 12px; line-height: 1.5; }
+    .fig-note { text-align: center; font-size: 12.5px; color: #5c6773; margin-top: 6px; line-height: 1.55; }
+    @media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="stack">
+    
+    <div class="panel">
+      
+      <div id="c52b" class="chart-box" style="height:460px;"></div>
+    </div>
+  </div>
+  <div class="fig-caption">图 5-2b  《猎魔人》小说（n=120）与《巫师3》游戏（n=95）杰洛特六类说话风格构成对比图（单位：%）</div>
+  <div class="fig-note">注：游戏端已逐条回查并剔除 25 条非杰洛特角色发言，按 95 轮有效样本统计；增设“常规对话/其他”类目后可见，游戏端 50.53% 属常规问答/客套/信息核对，真“行动指令”仅 10.53%（低于小说 15.00%）。20% 分层人工独立盲审风格一致率 90.91%（Cohen's κ = 0.8804）。</div>
+  <script>
+    const charts = [];
+    
+    (() => {
+      const ch = echarts.init(document.getElementById('c52b'));
+      const opt = {"tooltip": {"trigger": "axis", "axisPointer": {"type": "shadow"}}, "legend": {"data": ["《猎魔人》小说（120轮）", "《巫师3》游戏（95轮有效样本）"], "top": 10}, "grid": {"left": "6%", "right": "4%", "bottom": "12%", "top": "15%", "containLabel": true}, "xAxis": {"type": "category", "data": ["哲理自辩", "冷面反讽", "讨价还价", "行动指令", "情绪宣泄", "常规对话/其他"], "name": "6类说话风格"}, "yAxis": {"type": "value", "name": "占比 (%)", "max": 60}, "series": [{"name": "《猎魔人》小说（120轮）", "type": "bar", "data": [12.5, 26.67, 7.5, 15.0, 13.33, 25.0], "itemStyle": {"color": "#8C2D19", "borderRadius": [3, 3, 0, 0]}, "label": {"show": true, "position": "top", "formatter": "{c}%"}}, {"name": "《巫师3》游戏（95轮有效样本）", "type": "bar", "data": [6.32, 17.89, 4.21, 10.53, 10.53, 50.53], "itemStyle": {"color": "#1D4E89", "borderRadius": [3, 3, 0, 0]}, "label": {"show": true, "position": "top", "formatter": "{c}%"}}]};
+      ch.setOption(opt);
+      charts.push(ch);
+    })();
+    window.addEventListener('resize', () => charts.forEach(c => c.resize()));
+  </script>
+</body>
+</html>

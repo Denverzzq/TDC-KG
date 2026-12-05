@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>图 3-3 标点符号每万字率对比</title>
+  <script src="echarts.min.js"></script>
+  <style>
+    body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; background: #ffffff; color: #222; margin: 24px auto; max-width: 1120px; padding: 0 16px; }
+    .chart-box { width: 100%; height: 460px; border: 1px solid #ececec; border-radius: 6px; background: #fff; }
+    .fig-caption { text-align: center; font-size: 14px; font-weight: 600; color: #222; margin-top: 10px; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <div id="c33" class="chart-box"></div>
+  <div class="fig-caption">图 3-3  六类核心标点符号每万字使用密度与跨媒介相对倍比对比图（单位：次/万字，倍比：游戏/小说）</div>
+  <script>
+    const chart = echarts.init(document.getElementById('c33'));
+    const option = {"tooltip": {"trigger": "axis", "axisPointer": {"type": "shadow"}}, "legend": {"data": ["小说每万字率", "游戏每万字率", "游戏/小说倍比"], "top": 10}, "grid": {"left": "6%", "right": "6%", "bottom": "10%", "top": "14%", "containLabel": true}, "xAxis": {"type": "category", "data": ["感叹号(！/!)", "问号(？/?)", "省略号(……/…)", "破折号(——/—)", "逗号(，/,)", "句号(。)"]}, "yAxis": [{"type": "value", "name": "密度 (次/万字)"}, {"type": "value", "name": "相对倍比 (倍)"}], "series": [{"name": "小说每万字率", "type": "bar", "itemStyle": {"color": "#8C2D19"}, "data": [42.62, 60.64, 37.99, 18.45, 483.53, 395.83]}, {"name": "游戏每万字率", "type": "bar", "itemStyle": {"color": "#1D4E89"}, "data": [134.62, 152.1, 107.24, 5.31, 376.36, 482.61]}, {"name": "游戏/小说倍比", "type": "line", "yAxisIndex": 1, "symbolSize": 8, "itemStyle": {"color": "#D97706"}, "label": {"show": true, "formatter": "{c}x"}, "data": [3.159, 2.508, 2.823, 0.288, 0.778, 1.219]}]};
+    chart.setOption(option);
+    window.addEventListener('resize', () => chart.resize());
+  </script>
+</body>
+</html>

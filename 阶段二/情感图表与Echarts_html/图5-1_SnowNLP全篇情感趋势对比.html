@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>图 5-1 SnowNLP 全篇分值分布与句长分层极化对比</title>
+  <script src="echarts.min.js"></script>
+  <style>
+    body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; background: #ffffff; color: #222; margin: 24px auto; max-width: 1220px; padding: 0 16px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .stack { display: flex; flex-direction: column; gap: 18px; }
+    .panel { border: 1px solid #ececec; border-radius: 8px; padding: 12px 12px 8px; background: #fff; }
+    .sub-title { text-align: center; font-size: 14px; font-weight: 600; color: #333; margin-bottom: 6px; }
+    .chart-box { width: 100%; }
+    .fig-caption { text-align: center; font-size: 14.5px; font-weight: 600; color: #1b263b; margin-top: 12px; line-height: 1.5; }
+    .fig-note { text-align: center; font-size: 12.5px; color: #5c6773; margin-top: 6px; line-height: 1.55; }
+    @media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="grid-2">
+    
+    <div class="panel">
+      <div class="sub-title">(a) 全篇 SnowNLP 分值 10 区间分布对比</div>
+      <div id="c51_left" class="chart-box" style="height:430px;"></div>
+    </div>
+    <div class="panel">
+      <div class="sub-title">(b) 6 档句长分层均值（折线）与极高分≥0.9占比（柱状）</div>
+      <div id="c51_right" class="chart-box" style="height:430px;"></div>
+    </div>
+  </div>
+  <div class="fig-caption">图 5-1  《猎魔人》小说正文与《巫师3》主干对白 SnowNLP 全篇分值分布（左）与句长分层极化对比（右）</div>
+  <div class="fig-note">注：21字以上长句占比小说为 30.84%、游戏仅 9.43%；在 1-80 字主流区间内两部作品随句长上升呈现一致的贝叶斯正偏极化（*81+字区间游戏仅 16 句/0.01%，受小样本波动影响）。因游戏解包 String ID 序为开发/DLC/补丁追加序而非剧情时间线，本图取消游戏百阶段时间轴对齐。</div>
+  <script>
+    const charts = [];
+    
+    (() => {
+      const ch = echarts.init(document.getElementById('c51_left'));
+      const opt = {"tooltip": {"trigger": "axis", "axisPointer": {"type": "shadow"}}, "legend": {"data": ["小说正文（均值 0.6197）", "游戏主干对白（均值 0.5472）"], "top": 6, "textStyle": {"fontSize": 11.5}}, "grid": {"left": "7%", "right": "4%", "bottom": "15%", "top": "16%", "containLabel": true}, "xAxis": {"type": "category", "data": ["[0.0,0.1)", "[0.1,0.2)", "[0.2,0.3)", "[0.3,0.4)", "[0.4,0.5)", "[0.5,0.6)", "[0.6,0.7)", "[0.7,0.8)", "[0.8,0.9)", "[0.9,1.0]"], "axisLabel": {"interval": 0, "rotate": 28, "fontSize": 10.5}}, "yAxis": {"type": "value", "name": "句数占比 (%)", "max": 30}, "series": [{"name": "小说正文（均值 0.6197）", "type": "bar", "data": [6.01, 5.23, 5.88, 8.36, 7.85, 14.43, 8.0, 8.18, 9.76, 26.29], "itemStyle": {"color": "#8C2D19", "borderRadius": [2, 2, 0, 0]}, "barGap": "12%"}, {"name": "游戏主干对白（均值 0.5472）", "type": "bar", "data": [5.26, 6.34, 8.07, 10.24, 9.59, 21.06, 9.56, 8.31, 8.35, 13.24], "itemStyle": {"color": "#1D4E89", "borderRadius": [2, 2, 0, 0]}}]};
+      ch.setOption(opt);
+      charts.push(ch);
+    })();
+    (() => {
+      const ch = echarts.init(document.getElementById('c51_right'));
+      const opt = {"tooltip": {"trigger": "axis"}, "legend": {"data": ["小说均值", "游戏均值", "小说极高分占比(≥0.9)", "游戏极高分占比(≥0.9)"], "top": 4, "textStyle": {"fontSize": 11}}, "grid": {"left": "8%", "right": "9%", "bottom": "14%", "top": "18%", "containLabel": true}, "xAxis": {"type": "category", "data": ["1-5字", "6-10字", "11-20字", "21-40字", "41-80字", "81+字*"], "axisLabel": {"interval": 0, "fontSize": 11}}, "yAxis": [{"type": "value", "name": "SnowNLP 均值", "min": 0.4, "max": 0.95}, {"type": "value", "name": "极高分占比 (%)", "min": 0, "max": 90, "splitLine": {"show": false}}], "series": [{"name": "小说极高分占比(≥0.9)", "type": "bar", "yAxisIndex": 1, "data": [4.81, 13.56, 26.93, 44.57, 60.38, 79.73], "itemStyle": {"color": "rgba(217, 140, 115, 0.45)", "borderColor": "#D98C73", "borderWidth": 1}, "barMaxWidth": 22}, {"name": "游戏极高分占比(≥0.9)", "type": "bar", "yAxisIndex": 1, "data": [4.12, 9.89, 19.03, 34.96, 56.21, 43.75], "itemStyle": {"color": "rgba(108, 160, 220, 0.45)", "borderColor": "#6CA0DC", "borderWidth": 1}, "barMaxWidth": 22}, {"name": "小说均值", "type": "line", "yAxisIndex": 0, "data": [0.5364, 0.5694, 0.6211, 0.6918, 0.7534, 0.8778], "symbol": "circle", "symbolSize": 7, "lineStyle": {"width": 2.6, "color": "#8C2D19"}, "itemStyle": {"color": "#8C2D19"}}, {"name": "游戏均值", "type": "line", "yAxisIndex": 0, "data": [0.531, 0.5286, 0.557, 0.6267, 0.7447, 0.4962], "symbol": "rect", "symbolSize": 7, "lineStyle": {"width": 2.6, "color": "#1D4E89"}, "itemStyle": {"color": "#1D4E89"}}]};
+      ch.setOption(opt);
+      charts.push(ch);
+    })();
+    window.addEventListener('resize', () => charts.forEach(c => c.resize()));
+  </script>
+</body>
+</html>
