@@ -4,6 +4,11 @@
 
 ---
 ## 个人作业
+钟梓祺 [202521054083 钟梓祺](https://github.com/Denverzzq/TDC-KG/blob/main/%E4%B8%AA%E4%BA%BA%E7%BB%93%E8%AF%BE%E4%BD%9C%E4%B8%9A/202521054083%E9%92%9F%E6%A2%93%E7%A5%BA.pdf)
+
+张子达
+
+丁俊哲
 
 ## 大作业 <img align="right" src="https://img.shields.io/badge/AI说明-在各阶段单独描述-lightgrey" />
 快速阅读导览
