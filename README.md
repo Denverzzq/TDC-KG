@@ -1,4 +1,4 @@
-[202521054082张子达.pdf](https://github.com/user-attachments/files/36257136/202521054082.pdf)
+
 # TDC-KG/文本数据采集与知识图谱
 
 **文本挖掘与知识图谱**课程作业仓库。
