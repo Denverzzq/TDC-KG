@@ -10,7 +10,7 @@
 张子达 [202521054082 张子达](https://github.com/Denverzzq/TDC-KG/blob/main/%E4%B8%AA%E4%BA%BA%E7%BB%93%E8%AF%BE%E4%BD%9C%E4%B8%9A/202521054082%E5%BC%A0%E5%AD%90%E8%BE%BE.pdf)
 
 
-丁俊哲
+丁俊哲 [202521054069 丁俊哲](https://github.com/Denverzzq/TDC-KG/blob/main/%E4%B8%AA%E4%BA%BA%E7%BB%93%E8%AF%BE%E4%BD%9C%E4%B8%9A/202521054069%E4%B8%81%E4%BF%8A%E5%93%B2.pdf)
 
 ## 大作业 <img align="right" src="https://img.shields.io/badge/AI说明-在各阶段单独描述-lightgrey" />
 
