@@ -7,7 +7,7 @@
 ## 个人作业
 钟梓祺 [202521054083 钟梓祺](https://github.com/Denverzzq/TDC-KG/blob/main/%E4%B8%AA%E4%BA%BA%E7%BB%93%E8%AF%BE%E4%BD%9C%E4%B8%9A/202521054083%E9%92%9F%E6%A2%93%E7%A5%BA.pdf)
 
-张子达 [202521054082 张子达](https://github.com/user-attachments/files/36257149/202521054082.pdf)
+张子达 [202521054082 张子达](https://github.com/Denverzzq/TDC-KG/blob/main/%E4%B8%AA%E4%BA%BA%E7%BB%93%E8%AF%BE%E4%BD%9C%E4%B8%9A/202521054082%E5%BC%A0%E5%AD%90%E8%BE%BE.pdf)
 
 
 丁俊哲
